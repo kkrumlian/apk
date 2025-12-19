@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Owner App - QR Code Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .config-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            min-height: 300px;
+        }
+
+        .qr-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📱 Device Owner Provisioning</h1>
+        <p class="subtitle">Generate QR code for Android device provisioning</p>
+
+        <div class="info-box">
+            <h3>ℹ️ Instructions</h3>
+            <p>
+                1. Fill in your WiFi credentials and GitHub username below<br>
+                2. Click "Generate QR Code"<br>
+                3. Factory reset your Android device<br>
+                4. During setup, tap the screen 6 times to enable QR provisioning<br>
+                5. Scan the generated QR code
+            </p>
+        </div>
+
+        <div class="config-section">
+            <div class="form-group">
+                <label for="githubUsername">GitHub Username</label>
+                <input type="text" id="githubUsername" placeholder="your-username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="wifiSSID">WiFi SSID</label>
+                <input type="text" id="wifiSSID" placeholder="Your WiFi Network Name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="wifiPassword">WiFi Password</label>
+                <input type="password" id="wifiPassword" placeholder="Your WiFi Password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="wifiSecurity">WiFi Security Type</label>
+                <select id="wifiSecurity">
+                    <option value="WPA">WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="NONE">None (Open)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="generateQR()">Generate QR Code</button>
+            <button class="btn-secondary" onclick="downloadQR()">Download QR Code</button>
+            <button class="btn-secondary" onclick="showJSON()">View JSON</button>
+        </div>
+
+        <div class="qr-container">
+            <div id="qrcode"></div>
+        </div>
+
+        <div id="jsonView" class="config-section hidden">
+            <h3>Provisioning JSON</h3>
+            <textarea id="jsonContent" readonly></textarea>
+        </div>
+    </div>
+
+    <script>
+        let qrCodeInstance = null;
+        let provisioningData = null;
+
+        function generateProvisioningJSON() {
+            const githubUsername = document.getElementById('githubUsername').value.trim();
+            const wifiSSID = document.getElementById('wifiSSID').value.trim();
+            const wifiPassword = document.getElementById('wifiPassword').value;
+            const wifiSecurity = document.getElementById('wifiSecurity').value;
+
+            if (!githubUsername || !wifiSSID) {
+                alert('Please fill in GitHub username and WiFi SSID');
+                return null;
+            }
+
+            const apkUrl = `https://${githubUsername}.github.io/apk/app-release.apk`;
+
+            return {
+                "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.deviceowner.app/.MyDeviceAdminReceiver",
+                "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": apkUrl,
+                "android.app.extra.PROVISIONING_SKIP_ENCRYPTION": true,
+                "android.app.extra.PROVISIONING_WIFI_SSID": wifiSSID,
+                "android.app.extra.PROVISIONING_WIFI_PASSWORD": wifiPassword,
+                "android.app.extra.PROVISIONING_WIFI_SECURITY_TYPE": wifiSecurity,
+                "android.app.extra.PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED": true,
+                "android.app.extra.PROVISIONING_ADMIN_EXTRAS_BUNDLE": {
+                    "configured": true
+                }
+            };
+        }
+
+        function generateQR() {
+            provisioningData = generateProvisioningJSON();
+            if (!provisioningData) return;
+
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            qrCodeInstance = new QRCode(qrContainer, {
+                text: JSON.stringify(provisioningData),
+                width: 256,
+                height: 256,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function downloadQR() {
+            if (!qrCodeInstance) {
+                alert('Please generate a QR code first');
+                return;
+            }
+
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const url = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = 'device-owner-provisioning-qr.png';
+                link.href = url;
+                link.click();
+            }
+        }
+
+        function showJSON() {
+            const jsonView = document.getElementById('jsonView');
+            const jsonContent = document.getElementById('jsonContent');
+
+            if (!provisioningData) {
+                provisioningData = generateProvisioningJSON();
+                if (!provisioningData) return;
+            }
+
+            jsonContent.value = JSON.stringify(provisioningData, null, 2);
+            jsonView.classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>

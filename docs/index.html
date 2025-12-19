@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Owner App - Android Device Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            margin: 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .alert h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .alert p {
+            color: #856404;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>📱 Device Owner App</h1>
+        <p>Enterprise Android Device Management Solution</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>🚀 Quick Start</h2>
+            <p>
+                Device Owner App provides comprehensive device management capabilities for Android devices.
+                Perfect for enterprise deployments, kiosk mode, and managed device scenarios.
+            </p>
+
+            <div class="download-section">
+                <a href="app-release.apk" class="btn btn-primary" download>📥 Download APK</a>
+                <a href="qr-generator.html" class="btn btn-secondary">🔲 Generate QR Code</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>✨ Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>🔒 Device Lock</h3>
+                    <p>Remotely lock devices instantly for security</p>
+                </div>
+                <div class="feature">
+                    <h3>🔄 Remote Reboot</h3>
+                    <p>Restart devices remotely when needed</p>
+                </div>
+                <div class="feature">
+                    <h3>📷 Camera Control</h3>
+                    <p>Enable or disable device cameras</p>
+                </div>
+                <div class="feature">
+                    <h3>📊 Device Info</h3>
+                    <p>View detailed device information</p>
+                </div>
+                <div class="feature">
+                    <h3>🛡️ Policy Management</h3>
+                    <p>Enforce security policies</p>
+                </div>
+                <div class="feature">
+                    <h3>📱 App Management</h3>
+                    <p>Control installed applications</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 Setup Instructions</h2>
+
+            <div class="alert">
+                <h3>⚠️ Important</h3>
+                <p>Device Owner mode can only be set on factory-reset devices with no accounts added. Make sure to
+                    backup your data before proceeding.</p>
+            </div>
+
+            <ol class="steps">
+                <li>
+                    <strong>Prepare Your Device</strong><br>
+                    Factory reset your Android device (Settings → System → Reset → Factory data reset)
+                </li>
+                <li>
+                    <strong>Generate QR Code</strong><br>
+                    Visit the <a href="qr-generator.html">QR Generator</a> page and enter your WiFi credentials
+                </li>
+                <li>
+                    <strong>Enable QR Provisioning</strong><br>
+                    During device setup, tap the welcome screen 6 times to enable QR code provisioning
+                </li>
+                <li>
+                    <strong>Scan QR Code</strong><br>
+                    Scan the generated QR code with your device camera
+                </li>
+                <li>
+                    <strong>Wait for Installation</strong><br>
+                    The device will connect to WiFi, download the APK, and install it automatically
+                </li>
+                <li>
+                    <strong>Complete Setup</strong><br>
+                    Once installed, the app will become Device Owner and launch automatically
+                </li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>🔧 Manual Installation (ADB)</h2>
+            <p>If you prefer manual installation using ADB:</p>
+            <ol class="steps">
+                <li>
+                    <strong>Factory Reset Device</strong><br>
+                    Ensure the device is factory reset with no accounts
+                </li>
+                <li>
+                    <strong>Install APK</strong><br>
+                    <code>adb install app-release.apk</code>
+                </li>
+                <li>
+                    <strong>Set Device Owner</strong><br>
+                    <code>adb shell dpm set-device-owner com.deviceowner.app/.DeviceAdminReceiver</code>
+                </li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>📖 Requirements</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="padding: 10px 0;">✓ Android 9.0 (API 28) or higher</li>
+                <li style="padding: 10px 0;">✓ Factory reset device (for QR provisioning)</li>
+                <li style="padding: 10px 0;">✓ WiFi connection during setup</li>
+                <li style="padding: 10px 0;">✓ HTTPS access to download APK</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Device Owner App - Built for Enterprise Device Management</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Powered by Android Device Policy Manager</p>
+    </footer>
+</body>
+
+</html>
